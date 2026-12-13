@@ -9,6 +9,7 @@ import { generateRecoveryKey, isValidRecoveryKey } from "./recoveryKey";
 let mainWindow: BrowserWindow | null = null;
 let clipboardClearTimer: NodeJS.Timeout | null = null;
 let lastCopiedRecoveryKey: string | null = null;
+let lastSelectedDirectory: string | null = null;
 
 const ALLOWED_EXTERNAL_PROTOCOLS = new Set(["https:"]);
 const ALLOWED_EXTERNAL_HOSTS = new Set([
@@ -306,8 +307,13 @@ ipcMain.handle("select-file", async (_, kind) => {
         kind === "decrypt"
             ? [{ name: "Encrypted files", extensions: ["prince"] }]
             : undefined;
-    const result = await dialog.showOpenDialog({ properties: ["openFile"], filters });
+    const result = await dialog.showOpenDialog({
+        properties: ["openFile"],
+        filters,
+        defaultPath: lastSelectedDirectory && fs.existsSync(lastSelectedDirectory) ? lastSelectedDirectory : undefined,
+    });
     if (result.canceled || result.filePaths.length === 0) return null;
+    lastSelectedDirectory = path.dirname(result.filePaths[0]);
     return result.filePaths[0];
 });
 
@@ -323,7 +329,7 @@ ipcMain.handle("validate-recovery-key", async (_, recoveryKey) => isValidRecover
 ipcMain.handle("select-recovery-key-file", async () => {
     const result = await dialog.showOpenDialog({
         properties: ["openFile"],
-        filters: [{ name: "Recovery Key", extensions: ["key"] }],
+        filters: [{ name: "Recovery Key", extensions: ["key", "key-decrypt"] }],
     });
     if (result.canceled || result.filePaths.length === 0) return null;
 
@@ -357,20 +363,25 @@ ipcMain.handle("copy-recovery-key", async (_, recoveryKey) => {
 
 ipcMain.handle("save-recovery-key", async (_, recoveryKey, sourcePath) => {
     if (!isValidRecoveryKey(recoveryKey)) throw new Error("Invalid Recovery Key.");
-    const sourceName =
+    const folderName =
         typeof sourcePath === "string" && sourcePath.length > 0
-            ? path.parse(path.basename(sourcePath)).name
+            ? path.basename(path.dirname(sourcePath))
             : "";
-    const defaultName = `${sourceName || "prince"}-decrypt-key.key`;
+    const defaultName = `${folderName || "prince"}.key-decrypt`;
+    const defaultDir =
+        typeof sourcePath === "string" && sourcePath.length > 0
+            ? path.dirname(sourcePath)
+            : app.getPath("documents");
     const result = await dialog.showSaveDialog({
         title: "Save Recovery Key",
-        defaultPath: path.join(app.getPath("documents"), defaultName),
-        filters: [{ name: "Recovery Key", extensions: ["key"] }],
+        defaultPath: path.join(defaultDir, defaultName),
+        filters: [{ name: "Recovery Key", extensions: ["key-decrypt", "key"] }],
     });
     if (result.canceled || !result.filePath) return null;
-    const target = result.filePath.toLowerCase().endsWith(".key")
+    const lower = result.filePath.toLowerCase();
+    const target = lower.endsWith(".key") || lower.endsWith(".key-decrypt")
         ? result.filePath
-        : `${result.filePath}.key`;
+        : `${result.filePath}.key-decrypt`;
     fs.writeFileSync(target, `${recoveryKey}\n`, { mode: 0o600 });
     return target;
 });
@@ -430,7 +441,10 @@ ipcMain.handle("save-file", async (_, inputPath, mode: "encrypt" | "decrypt") =>
     if (mode !== "encrypt" && mode !== "decrypt") throw new Error("Invalid save mode.");
     const baseName = path.basename(inputPath);
 
-    const dir = await dialog.showOpenDialog({ properties: ["openDirectory"] });
+    const dir = await dialog.showOpenDialog({
+        properties: ["openDirectory"],
+        defaultPath: path.isAbsolute(inputPath) ? path.dirname(inputPath) : app.getPath("documents"),
+    });
     if (dir.canceled || !dir.filePaths[0]) return null;
 
     const saveName =
