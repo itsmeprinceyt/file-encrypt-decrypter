@@ -65,5 +65,8 @@
   },
   "keywords": [],
   "author": "",
-  "license": "ISC"
+  "license": "ISC",
+  "allowScripts": {
+    "electron-winstaller@5.4.0": true
+  }
 }

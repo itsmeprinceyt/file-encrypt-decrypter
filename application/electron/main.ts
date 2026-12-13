@@ -88,7 +88,7 @@ const menuTemplate: Electron.MenuItemConstructorOptions[] = [
                         .showMessageBox({
                             type: "info",
                             title: "About",
-                            message: `🔐 File Encrypter Decrypter v1.0`,
+                            message: `🔐 File Encrypter Decrypter v2.0`,
                             detail: `I wanted a secure way to protect sensitive files like .env configs, so I built this local-first tool. Files are encrypted on your device with AES-256-GCM and require both a passphrase and a separate 256-bit Recovery Key. A memory-hard KDF and HKDF-SHA256 derive a unique encryption key for every file.\n\nEncryption and decryption happen entirely on your device — files are never uploaded. Keep both recovery factors safe and store the Recovery Key separately from the encrypted file.\n\nVisit my YouTube channel, portfolio, or project repository using the buttons below. Stay safe, stay encrypted.`,
                             buttons: ["YouTube", "Portfolio", "Repo", "Close"],
                             noLink: true,
