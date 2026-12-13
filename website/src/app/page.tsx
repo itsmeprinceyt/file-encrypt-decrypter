@@ -60,7 +60,7 @@ export default function Home() {
 
         <div className="flex flex-wrap sm:flex-nowrap items-center justify-center gap-3">
           <Link
-            href="https://github.com/itsmeprinceyt/file-encrypt-decrypter/releases/tag/latest"
+            href="https://github.com/itsmeprinceyt/file-encrypt-decrypter/releases"
             target="_blank"
             rel="noopener noreferrer"
             className="inline-flex items-center gap-2 px-4 py-2 text-sm font-semibold rounded-md bg-white/5 border border-white/15 hover:border-white/30 hover:bg-white/10 shadow-lg transition-all duration-300 focus:outline-none focus-visible:ring-2 focus-visible:ring-white/40 focus-visible:ring-offset-2 focus-visible:ring-offset-black"
