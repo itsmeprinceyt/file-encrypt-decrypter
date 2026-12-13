@@ -1,0 +1,72 @@
+{
+  "name": "file-encryptor",
+  "productName": "File Encrypter Decrypter",
+  "version": "1.0.0",
+  "description": "Easily encrypt or decrypt files using AES-GCM algorithm for secure file sharing and storage. Made using electron.js by @itsmeprinceyt",
+  "main": "electron/dist/main.js",
+  "scripts": {
+    "dev": "next dev",
+    "build:next": "next build",
+    "move:out": "node move-out.js",
+    "build:electron": "tsc -p electron/tsconfig.electron.json && node move-assets.js",
+    "dev:electron": "concurrently \"npm run dev\" \"wait-on http://localhost:3000 && cross-env NODE_ENV=development electron electron/dist/main.js\"",
+    "build:app": "npm run build:next && npm run move:out && npm run build:electron && electron-builder",
+    "lint": "eslint .",
+    "smoke": "npm run build:next && node scripts/smoke.js",
+    "test": "npm run build:electron && node --test tests/crypto.test.js"
+  },
+  "build": {
+    "appId": "com.prince.fileendecrypter",
+    "productName": "File Encrypter Decrypter",
+    "files": [
+      "electron/dist/**/*",
+      "out/**/*",
+      "package.json"
+    ],
+    "directories": {
+      "buildResources": "src/assets/v2"
+    },
+    "win": {
+      "target": [
+        "portable",
+        "nsis"
+      ],
+      "icon": "src/assets/v2/logo.ico"
+    },
+    "nsis": {
+      "oneClick": false,
+      "allowToChangeInstallationDirectory": true,
+      "createDesktopShortcut": true,
+      "createStartMenuShortcut": true,
+      "shortcutName": "File Encrypter Decrypter"
+    }
+  },
+  "dependencies": {
+    "next": "^16.4.6",
+    "react": "^19.3.1",
+    "react-dom": "^19.3.1"
+  },
+  "devDependencies": {
+    "@tailwindcss/postcss": "^4.3.5",
+    "@types/react": "^19.3.3",
+    "@types/react-dom": "^19.3.0",
+    "autoprefixer": "^10.7.0",
+    "concurrently": "^10.0.7",
+    "cross-env": "^10.1.0",
+    "electron": "^45.5.0",
+    "electron-builder": "^26.18.0",
+    "eslint": "^9.39.0",
+    "eslint-config-next": "^16.4.6",
+    "fs-extra": "^11.4.1",
+    "postcss": "^8.5.33",
+    "tailwindcss": "^4.3.5",
+    "typescript": "^5.9.3",
+    "wait-on": "^9.5.1"
+  },
+  "keywords": [],
+  "author": "",
+  "license": "ISC",
+  "allowScripts": {
+    "electron-winstaller@5.4.0": true
+  }
+}
