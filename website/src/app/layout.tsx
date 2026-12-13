@@ -24,7 +24,7 @@ export const metadata: Metadata = {
     "encryption app",
   ],
   icons: {
-    icon: "/logo.svg",
+    icon: ["/logo.svg", "/logo-png.png"],
   },
   openGraph: {
     title: "File Encrypter / Decrypter by ItsMe Prince",
@@ -32,7 +32,7 @@ export const metadata: Metadata = {
       "A powerful offline tool to securely encrypt and decrypt any file using AES-256-GCM encryption. No data leaves your machine.",
     url: "https://file-encrypt-decrypter.vercel.app/",
     siteName: "File Encrypter / Decrypter",
-    images: ["/logo.svg"],
+    images: ["/og-image.jpg"],
     type: "website",
   },
   twitter: {
@@ -40,7 +40,7 @@ export const metadata: Metadata = {
     title: "File Encrypter / Decrypter by ItsMe Prince",
     description:
       "A powerful offline tool to securely encrypt and decrypt any file using AES-256-GCM encryption. No data leaves your machine.",
-    images: ["/logo.svg"],
+    images: ["/og-image.jpg"],
   },
   robots: {
     index: true,
