@@ -122,7 +122,7 @@ export default function EncryptScreen({
                         </div>
                         <div className="flex gap-2">
                             <button onClick={async () => { try { await window.electronAPI.copyRecoveryKey(recoveryKey); setFeedback("Copied. Clipboard clears after 60 seconds."); setError(""); } catch (err) { setError(toErrorMessage(err)); } }} className="flex-1 rounded-lg border border-[#dce5e1] bg-white px-3 py-2 text-sm hover:bg-[#f6f9f7]">Copy key</button>
-                            <button onClick={async () => { try { const savedPath = await window.electronAPI.saveRecoveryKey(recoveryKey, inputPath); if (savedPath) setFeedback("Recovery key saved to a .key file."); setError(""); } catch (err) { setError(toErrorMessage(err)); } }} className="flex-1 rounded-lg border border-[#dce5e1] bg-white px-3 py-2 text-sm hover:bg-[#f6f9f7]">Save .key file</button>
+                            <button onClick={async () => { try { const savedPath = await window.electronAPI.saveRecoveryKey(recoveryKey, outputPath); if (savedPath) { const savedFileName = savedPath.split(/[\\/]/).pop() || savedPath; setFeedback(`Recovery key saved to "${savedFileName}".`); } setError(""); } catch (err) { setError(toErrorMessage(err)); } }} className="flex-1 rounded-lg border border-[#dce5e1] bg-white px-3 py-2 text-sm hover:bg-[#f6f9f7]">Save .key file</button>
                         </div>
                         <label className="flex cursor-pointer items-start gap-2 text-sm text-[#384a44]">
                             <input type="checkbox" checked={recoveryKeyAccepted} onChange={e => setRecoveryKeyAccepted(e.target.checked)} className="mt-0.5 accent-[#147d68]" />
