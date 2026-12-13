@@ -24,14 +24,14 @@
       "package.json"
     ],
     "directories": {
-      "buildResources": "electron/assets"
+      "buildResources": "src/assets/v2"
     },
     "win": {
       "target": [
         "portable",
         "nsis"
       ],
-      "icon": "electron/assets/logo.ico"
+      "icon": "src/assets/v2/logo.ico"
     },
     "nsis": {
       "oneClick": false,
