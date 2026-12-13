@@ -33,11 +33,11 @@ npm run dev
 
 ## Important Links
 
-1. Website: https://file-encrypt-decrypter-website.vercel.app/
-2. Website Repository: https://github.com/itsmeprinceyt/file-encrypt-decrypter-website
-3. Main Repository: https://github.com/itsmeprinceyt/file-encrypt-decrypter
-4. Software Repository: https://github.com/itsmeprinceyt/file-encrypt-decrypter/tree/main/electron
-5. Latest Release: https://github.com/itsmeprinceyt/file-encrypt-decrypter/releases/tag/latest
+1. Website: https://file-encrypt-decrypter.vercel.app/
+2. GitHub Repository: https://github.com/itsmeprinceyt/file-encrypt-decrypter
+3. Latest Release: https://github.com/itsmeprinceyt/file-encrypt-decrypter/releases/tag/latest
+4. YouTube: https://www.youtube.com/watch?v=e7MSCbvnSZs
+5. Author Website: https://www.itsmeprince.com
 
 ## Video Explanation
 

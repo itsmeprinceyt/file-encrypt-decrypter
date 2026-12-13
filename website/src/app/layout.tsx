@@ -2,15 +2,17 @@ import type { Metadata } from "next";
 import "./globals.css";
 import { Suspense } from "react";
 import Loader from "../(components)/Loader";
+import { Analytics } from "@vercel/analytics/next";
 
 export const metadata: Metadata = {
-  metadataBase: new URL("https://file-encrypt-decrypter-website.vercel.app/"),
+  metadataBase: new URL("https://file-encrypt-decrypter.vercel.app/"),
   title: "File Encrypter / Decrypter by ItsMe Prince",
   description:
     "A powerful offline tool to securely encrypt and decrypt any file using AES-256-GCM encryption. No data leaves your machine.",
   applicationName: "File Encrypter / Decrypter",
-  authors: [{ name: "ItsMe Prince", url: "https://github.com/itsmeprinceyt" }],
+  authors: [{ name: "ItsMe Prince", url: "https://www.itsmeprince.com" }],
   creator: "ItsMe Prince",
+  publisher: "ItsMe Prince",
   keywords: [
     "AES-256",
     "file encryption",
@@ -22,7 +24,27 @@ export const metadata: Metadata = {
     "encryption app",
   ],
   icons: {
-    icon: "/logo-png.png",
+    icon: "/logo.svg",
+  },
+  openGraph: {
+    title: "File Encrypter / Decrypter by ItsMe Prince",
+    description:
+      "A powerful offline tool to securely encrypt and decrypt any file using AES-256-GCM encryption. No data leaves your machine.",
+    url: "https://file-encrypt-decrypter.vercel.app/",
+    siteName: "File Encrypter / Decrypter",
+    images: ["/logo.svg"],
+    type: "website",
+  },
+  twitter: {
+    card: "summary_large_image",
+    title: "File Encrypter / Decrypter by ItsMe Prince",
+    description:
+      "A powerful offline tool to securely encrypt and decrypt any file using AES-256-GCM encryption. No data leaves your machine.",
+    images: ["/logo.svg"],
+  },
+  robots: {
+    index: true,
+    follow: true,
   },
 };
 
@@ -35,6 +57,7 @@ export default function RootLayout({
     <html lang="en">
       <body className={`antialiased select-none`}>
         <Suspense fallback={<Loader />}>{children}</Suspense>
+        <Analytics />
       </body>
     </html>
   );
