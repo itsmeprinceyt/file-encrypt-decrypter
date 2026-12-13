@@ -15,7 +15,7 @@ const ALLOWED_EXTERNAL_HOSTS = new Set([
     "github.com",
     "www.youtube.com",
     "youtube.com",
-    "file-encrypt-decrypter-website.vercel.app",
+    "file-encrypt-decrypter.vercel.app",
 ]);
 
 function createWindow() {
