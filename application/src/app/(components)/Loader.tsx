@@ -1,5 +1,5 @@
 import Image from "next/image"
-import Logo from '../../assets/logo-png.png';
+import Logo from '../../assets/v2/logo-png.png';
 
 export default function Loader() {
     return (

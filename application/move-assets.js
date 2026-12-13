@@ -2,7 +2,7 @@ const fs = require("fs-extra");
 const path = require("path");
 
 (async () => {
-    const src = path.join(__dirname, "electron", "assets");
+    const src = path.join(__dirname, "src", "assets", "v2");
     const dest = path.join(__dirname, "electron", "dist", "assets");
 
     console.log("📁 Copying 'assets' folder to 'electron/dist'...");
